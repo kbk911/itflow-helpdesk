@@ -1,0 +1,17 @@
+# Changes to ITFlow's own files
+
+Our code lives under `fork/`. These are the only ITFlow files we have edited, each with a one-line
+hook marked `Fork:`. When an upstream merge conflicts in one of them, keep upstream's version and put
+the hook back.
+
+| File | Hook | Why |
+| --- | --- | --- |
+| `functions.php` | `require_once __DIR__ . '/fork/bootstrap.php';` at the end | Loads `fork/functions/*.php` on every page, cron job and API call |
+| `admin/database_updates.php` | `require __DIR__ . '/../fork/database_updates.php';` after ITFlow's updates, when they succeeded | Runs our `fork/database/F####_*.php` migrations whenever ITFlow updates its database |
+| `includes/footer.php` | `forkSourceLinkHtml()` in the admin and guest footers | AGPL: offers our source to everyone who uses the fork |
+| `client/includes/footer.php` | `forkSourceLinkHtml()` after "Powered by ITFlow" | AGPL, client portal |
+| `guest/kb.php` | `forkSourceLinkHtml()` after "Powered by ITFlow" | AGPL, public help center |
+| `login.php` | `forkSourceLinkHtml()` after "Powered by ITFlow" | AGPL, sign-in page |
+
+Files we added at the top level (not ITFlow's): `docker-compose.yml`, `FORK_CHANGES.md`,
+`.github/workflows/fork-tests.yml`, `docs/superpowers/`.
