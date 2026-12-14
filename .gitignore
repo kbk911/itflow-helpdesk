@@ -66,3 +66,7 @@ api/v1/custom/*
 .zed
 
 *.patch
+
+# Fork dev tooling
+fork/vendor/
+.superpowers/

@@ -1,0 +1,19 @@
+name: Fork tests
+
+on: [push, pull_request]
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mysqli, intl, mbstring, curl, gd, xml, zip
+      - name: Install test tools
+        working-directory: fork
+        run: composer install --no-interaction --no-progress
+      - name: Run fork tests
+        working-directory: fork
+        run: vendor/bin/phpunit
