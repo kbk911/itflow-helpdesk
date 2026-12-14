@@ -51,3 +51,7 @@ of **our** repository on branch `main`, never ITFlow's, or an update would wipe 
 
 Set `define('FORK_SOURCE_URL', 'https://...');` in `config.php` to an address that serves this
 fork's source code: ITFlow is AGPL-3.0, so clients using our portal must be offered it.
+
+On Apache, `fork/.htaccess` keeps everything under `fork/` off the web. On nginx add
+`location ^~ /fork/ { deny all; }` to the site. Never run `composer install` on the server:
+`fork/vendor/` is for development only.

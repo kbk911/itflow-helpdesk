@@ -1,0 +1,3 @@
+# Nothing under fork/ is a web page: our code is loaded by ITFlow's own pages.
+# (nginx ignores this file - see fork/README.md for the nginx rule.)
+Require all denied
