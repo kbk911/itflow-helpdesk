@@ -17,6 +17,7 @@
         <?php if (!$config_whitelabel_enabled) { ?>
             <span>Powered by ITFlow</span>
         <?php } ?>
+        <?php if (forkSourceLinkHtml() !== '') { ?><span><?= forkSourceLinkHtml() ?></span><?php } // Fork: AGPL source link ?>
     </div>
 </footer>
 

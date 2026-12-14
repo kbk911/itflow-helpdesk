@@ -1151,6 +1151,7 @@ $show_login_form = (!$show_role_choice && !$show_mfa_form);
 if (!$config_whitelabel_enabled) {
     echo '<small class="text-body-secondary">Powered by ITFlow</small>';
 }
+if (forkSourceLinkHtml() !== '') { echo ' <small class="text-body-secondary">' . forkSourceLinkHtml() . '</small>'; } // Fork: AGPL source link
 ?>
 
 <script src="<?= staticFileUrl('/libs/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
