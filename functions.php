@@ -188,3 +188,6 @@ databaseConnectionCollation();
 // What an editor held, sent beside the form as a file so web application firewalls don't take its
 // HTML for an attack - back into $_POST before anything reads it (functions/request_fields.php)
 requestFieldsRestore();
+
+// Fork: our own functions, after ITFlow's (fork/bootstrap.php, FORK_CHANGES.md)
+require_once __DIR__ . '/fork/bootstrap.php';

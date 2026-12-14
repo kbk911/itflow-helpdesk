@@ -158,6 +158,11 @@ if ($database_updates_applied && !$database_updates_error) {
     $database_updates_collation_pass();
 }
 
+// Fork: our own database changes once ITFlow's went in (fork/database_updates.php, FORK_CHANGES.md)
+if (!$database_updates_error) {
+    require __DIR__ . '/../fork/database_updates.php';
+}
+
 if ($database_updates_collations && function_exists('logApp')) {
     try {
         if ($database_updates_collations['changed']) {
