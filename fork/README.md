@@ -55,3 +55,24 @@ fork's source code: ITFlow is AGPL-3.0, so clients using our portal must be offe
 On Apache, `fork/.htaccess` keeps everything under `fork/` off the web. On nginx add
 `location ^~ /fork/ { deny all; }` to the site. Never run `composer install` on the server:
 `fork/vendor/` is for development only.
+
+## Actions on PCs from a ticket
+
+A ticket's linked assets that are PCs in Tactical RMM show their status, who is signed in, what needs
+attention, a Remote in button and, for techs with Support edit access, an Actions menu: run a script,
+reboot now, and on Windows scan for or install patches. Every action is written on the ticket as an
+internal note by the tech, with what Tactical answered, and in the audit log.
+
+Setting it up in Tactical RMM:
+- The API key ITFlow uses (Admin > Integrations > RMM Providers) belongs to a Tactical user whose role may
+  list scripts, run scripts, reboot agents and manage Windows updates - and nothing more.
+- Put the scripts techs may run from a ticket in the script category **Help desk**. Another name can be
+  set with `define('FORK_RMM_SCRIPT_CATEGORY', 'Name');` in `config.php`. Scripts outside it can't be run
+  from ITFlow, whatever a form says.
+
+Trying it on the dev environment, with a stand-in for Tactical's API:
+
+```bash
+docker compose exec -T -d app php -S 0.0.0.0:9000 fork/tests/fixtures/tactical_mock.php
+docker compose exec -T app php fork/tests/fixtures/seed_rmm_demo.php   # prints the ticket ids
+```
