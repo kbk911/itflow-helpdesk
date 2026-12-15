@@ -117,4 +117,34 @@ final class ForkRmmActionsTest extends TestCase
         $output = substr($note, strpos($note, "Output:\n") + 8, -strlen("\n(output cut)"));
         $this->assertSame(20000, strlen($output));
     }
+
+    public function testAnswerPlainStringIsOutput(): void
+    {
+        $this->assertSame(['ok' => true, 'output' => 'ok', 'error' => ''], forkRmmAnswer(200, '"ok"', ''));
+        $this->assertSame(['ok' => true, 'output' => "line 1\nline 2", 'error' => ''], forkRmmAnswer(200, '"line 1\\nline 2"', ''));
+    }
+
+    public function testAnswerJsonObjectIsPrettyOutput(): void
+    {
+        $answer = forkRmmAnswer(200, '{"stdout":"hi","retcode":0}', '');
+        $this->assertTrue($answer['ok']);
+        $this->assertStringContainsString('"stdout": "hi"', $answer['output']);
+    }
+
+    public function testAnswerTacticalError(): void
+    {
+        $this->assertSame(['ok' => false, 'output' => '', 'error' => 'Unable to contact the agent'], forkRmmAnswer(400, '"Unable to contact the agent"', ''));
+        $this->assertSame('Tactical RMM answered HTTP 500', forkRmmAnswer(500, '<html>oops</html>', '')['error']);
+    }
+
+    public function testAnswerKeyRefused(): void
+    {
+        $this->assertStringContainsString('turned the API key away (HTTP 401)', forkRmmAnswer(401, '{"detail":"Invalid"}', '')['error']);
+        $this->assertStringContainsString('(HTTP 403)', forkRmmAnswer(403, '', '')['error']);
+    }
+
+    public function testAnswerUnreachable(): void
+    {
+        $this->assertSame(['ok' => false, 'output' => '', 'error' => "Couldn't reach Tactical RMM - Connection refused"], forkRmmAnswer(0, '', 'Connection refused'));
+    }
 }
