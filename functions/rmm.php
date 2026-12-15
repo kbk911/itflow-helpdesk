@@ -1465,7 +1465,7 @@ function rmmAlertTicketOpen(array $provider, array $device, array $alert): int
     $prefix = escapeSql((string) $settings['config_ticket_prefix']);
     $billable = intval($settings['config_ticket_default_billable']) ? 1 : 0;
     $category = function_exists('ticketCategoryId') ? ticketCategoryId($provider['rmm_provider_alert_category_id'] ?? 0) : 0;
-    $priority = escapeSql(rmmAlertPriority((string) $alert['severity']));
+    $priority = escapeSql(forkAlertRulePriority($device, $alert, rmmAlertPriority((string) $alert['severity']))); // Fork: alert rules
     $details = mysqli_real_escape_string($mysqli, rmmAlertDetailsHtml($provider, $device, $alert));
 
     mysqli_query($mysqli, "INSERT INTO tickets SET ticket_prefix = '$prefix', ticket_number = $ticket_number, ticket_source = 'RMM', ticket_category = $category,
@@ -1480,6 +1480,7 @@ function rmmAlertTicketOpen(array $provider, array $device, array $alert): int
     logTicketHistory($ticket_id, "Opened by $session_name for an alert on " . escapeSql($host));
     ticketMailNewTicketAddress($ticket_id, 'rmm');
     triggerCustomAction('ticket_create', $ticket_id);
+    forkAlertRuleApplied($ticket_id, $device, $alert); // Fork: alert rules
     return $ticket_id;
 }
 
@@ -1492,6 +1493,7 @@ function rmmAlertTicket(array $provider, array $device, array $alert, array &$co
     global $mysqli;
     $provider_id = intval($provider['rmm_provider_id']);
     $name = rmmProviderName($provider);
+    if (forkAlertRuleIgnores($device, $alert)) { rmmAlertInsert($provider_id, $device, $alert, 0); $counts['known']++; return; } // Fork: alert rules
     $existing = mysqli_fetch_assoc(mysqli_query($mysqli, "SELECT rmm_alert_ticket_id FROM rmm_alerts
         JOIN tickets ON ticket_id = rmm_alert_ticket_id
         WHERE rmm_alert_provider_id = $provider_id AND rmm_alert_device_id = " . intval($device['rmm_device_id']) . "

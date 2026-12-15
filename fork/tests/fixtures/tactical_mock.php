@@ -4,6 +4,7 @@
  * A stand-in for Tactical RMM's API, for trying the ticket actions on the dev environment:
  *   php -S 0.0.0.0:9000 fork/tests/fixtures/tactical_mock.php
  * Key "test-key". Agent "bad" can't be contacted. Every request is appended to /tmp/tactical_mock.log.
+ * Open alerts are whatever list /tmp/tactical_mock_alerts.json holds (none when it isn't there).
  */
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -45,6 +46,20 @@ if (preg_match('#^/(agents|winupdate)/([^/]+)/(runscript|reboot|scan|install)/$#
             $answer(200, "A Windows update scan will be performed on $agent");
         case 'install':
             $answer(200, "Approved patches will now be installed on $agent");
+    }
+}
+
+$alerts = json_decode((string) @file_get_contents('/tmp/tactical_mock_alerts.json'), true) ?: [];
+if ($method === 'PATCH' && $path === '/alerts/') {
+    $answer(200, array_values(array_filter($alerts, function ($alert) {
+        return empty($alert['resolved']);
+    })));
+}
+if ($method === 'GET' && preg_match('#^/alerts/(\d+)/$#', $path, $m)) {
+    foreach ($alerts as $alert) {
+        if ((string) $alert['id'] === $m[1]) {
+            $answer(200, $alert);
+        }
     }
 }
 
