@@ -1220,6 +1220,7 @@ if (isset($_POST['add_ticket_reply'])) {
             // They chose to email it - say plainly that it didn't go
             flashAlert("Reply added to ticket $reference_html but not emailed - " . (!emailReady() ? 'mail isn\'t set up' : ($email_to === [] ? 'nobody was in To' : 'there\'s no contact or CC with an email address to send it to')), 'warning');
         }
+        if ($ticket_reply_type === 'Public') { forkWaAfterPublicReply($row, $ticket_reply_id, $ticket_reply_html, intval($session_user_id), $reference_html); } // Fork: WhatsApp
 
     } else {
         // A file uploaded without any accompanying text has no reply to hang off,

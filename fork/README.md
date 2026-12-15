@@ -86,3 +86,18 @@ every client + any. With no rules ITFlow's own behaviour is unchanged. Alerts st
 on per provider under RMM Providers. Logic in `fork/functions/fork_alert_rules.php`, table from
 `fork/database/F0002_alert_rules.php`. The mock Tactical serves open alerts from
 `/tmp/tactical_mock_alerts.json` for trying it.
+
+## WhatsApp
+
+Admin > Integrations > WhatsApp holds the Meta Cloud API connection (phone number ID, token and app
+secret, sealed), the webhook address and verify token to paste into Meta, this month's messages
+against Meta's 1,000 free replies, and which clients take tickets on WhatsApp (off until turned on;
+all contacts or only some). Meta posts to `api/whatsapp/meta.php`; every post must carry a valid
+`X-Hub-Signature-256`. A known contact of a turned-on client gets a ticket (source WhatsApp), and
+later messages are replies on it, with photos, files and voice notes attached. Anyone else waits
+under WhatsApp in the agent menu, to be linked to a contact or let go. A public reply on a WhatsApp
+ticket goes back on WhatsApp: as words within 24 hours of their last message, else as the
+`ticket_update` template. The `fork_whatsapp` cron job works anything the webhook left.
+
+Trying it locally: `docker compose exec -T -d app php -S 0.0.0.0:9001 fork/tests/fixtures/meta_mock.php`,
+then set the Graph API address (under More) to `http://127.0.0.1:9001/v23.0` and the token to `test-token`.

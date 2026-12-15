@@ -74,6 +74,7 @@ function agentNavGroups() {
             lookupUserPermission('module_support') >= 1 && smsProvider()
                 ? ['file' => 'texts.php', 'icon' => 'fa-sms', 'label' => 'Texts', 'main' => true, 'tone' => 'text-bg-warning', 'title' => 'Texts waiting for someone - unmatched, and codes just in',
                     'count' => function () { return intval(smsInboxWaiting()); }] : null,
+            lookupUserPermission('module_support') >= 1 && function_exists('forkWaOn') && forkWaOn() ? ['file' => 'fork_whatsapp.php', 'icon' => 'fa-comments', 'label' => 'WhatsApp', 'main' => true, 'tone' => 'text-bg-success', 'title' => 'WhatsApp messages waiting for someone', 'count' => function () { return forkWaWaiting(); }] : null, // Fork: WhatsApp
         ]))],
         'assets' => ['pages' => array_values(array_filter([
             $docs ? ['file' => 'assets.php', 'icon' => 'fa-desktop', 'label' => 'Assets', 'also' => ['asset.php']] : null,

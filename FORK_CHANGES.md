@@ -14,9 +14,15 @@ the hook back.
 | `login.php` | `forkSourceLinkHtml()` after "Powered by ITFlow" | AGPL, sign-in page |
 | `agent/ticket.php` | `forkTicketDevicePanelHtml()` under the primary asset and under each other asset in the ticket's Links card | Tactical status and the Actions menu for each linked PC |
 | `functions/rmm.php` | `forkAlertRuleIgnores()` at the top of `rmmAlertTicket()`; `forkAlertRulePriority()` on the priority line and `forkAlertRuleApplied()` before the return in `rmmAlertTicketOpen()` | Per-client alert rules: no ticket, priority, assignee, who is told |
-| `functions/settings.php` | `fork_alert_rules.php` entry after RMM Providers in the Integrations group | Admin menu entry for Alert Rules |
+| `functions/settings.php` | `fork_alert_rules.php` and `fork_whatsapp.php` entries after RMM Providers in the Integrations group | Admin menu entries for Alert Rules and WhatsApp |
+| `functions/agent_nav.php` | `fork_whatsapp.php` entry after Texts | WhatsApp messages waiting for a tech, with a count |
+| `includes/cron_jobs.php` | `array_merge($jobs, forkCronJobs())` before the managed/demo filter | Our cron jobs (WhatsApp) in ITFlow's job list |
+| `agent/post/ticket.php` | `forkWaAfterPublicReply()` after the reply's message is chosen | A public reply on a WhatsApp ticket goes back on WhatsApp |
+| `agent/ticket.php` | `$reply_sms_line .= forkWaReplyStateHtml()` with each reply | Sent / delivered / read / failed on WhatsApp, or that it came in on WhatsApp |
 
 Files we added outside `fork/` (not ITFlow's, so they never conflict): `docker-compose.yml`, `FORK_CHANGES.md`,
 `.github/workflows/fork-tests.yml`, `docs/superpowers/`, `agent/post/fork_rmm_actions.php` (loaded by
 `agent/post.php`'s glob), `agent/modals/fork/rmm_action.php`, `admin/fork_alert_rules.php`, `admin/modals/fork/alert_rule.php`,
-`admin/post/fork_alert_rules.php` (loaded by `admin/post.php`'s glob).
+`admin/post/fork_alert_rules.php` (loaded by `admin/post.php`'s glob), `api/whatsapp/meta.php`, `cron/fork_whatsapp.php`,
+`admin/fork_whatsapp.php`, `admin/modals/fork/whatsapp_client.php`, `admin/post/fork_whatsapp.php`, `agent/fork_whatsapp.php`,
+`agent/modals/fork/whatsapp_link.php`, `agent/post/fork_whatsapp.php`.

@@ -354,6 +354,8 @@ function cronJobRegistry(): array
         ],
     ];
 
+    $jobs = array_merge($jobs, function_exists('forkCronJobs') ? forkCronJobs() : []); // Fork: our cron jobs
+
     // Managed mode's jobs, only where config.php turns their side on; the demo's job only in the
     // demo, and its made-up domains and certificates left alone there
     $demo = function_exists('demoModeOn') && demoModeOn();

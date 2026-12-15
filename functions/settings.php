@@ -458,6 +458,7 @@ function adminNavGroups() {
                 'count' => smsProvider() ? smsFailedRecently() : 0, 'title' => 'Texts that failed to send in the last week', 'tone' => 'text-bg-danger'],
             ['file' => 'rmm_providers.php', 'icon' => 'fa-laptop-medical', 'label' => 'RMM Providers', 'also' => $rmm_clients === 'rmm' ? ['rmm_clients.php'] : []],
             ['file' => 'fork_alert_rules.php', 'icon' => 'fa-bell', 'label' => 'Alert Rules'], // Fork: alert rules
+            ['file' => 'fork_whatsapp.php', 'icon' => 'fa-comments', 'label' => 'WhatsApp'], // Fork: WhatsApp
             $itdoc ? ['file' => 'network_platforms.php', 'icon' => 'fa-network-wired', 'label' => 'Network Platforms', 'also' => $rmm_clients === 'network' ? ['rmm_clients.php'] : []] : null,
             ['file' => 'phone_systems.php', 'icon' => 'fa-phone-volume', 'label' => 'Phone Systems', 'also' => ['phone_domains.php']],
             $itdoc ? ['file' => 'settings_warranty.php', 'icon' => 'fa-shield-alt', 'label' => 'Warranty Lookup'] : null,

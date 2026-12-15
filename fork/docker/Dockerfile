@@ -13,4 +13,5 @@ COPY fork/docker/php.ini /etc/php/8.3/apache2/conf.d/90-itflow.ini
 COPY fork/docker/php.ini /etc/php/8.3/cli/conf.d/90-itflow.ini
 WORKDIR /var/www/html
 EXPOSE 80
-CMD ["apachectl", "-D", "FOREGROUND"]
+# The repo is mounted owned by you; Apache (www-data) has to write uploads/ - tickets' files, logos
+CMD ["sh", "-c", "chown -R www-data:www-data /var/www/html/uploads && exec apachectl -D FOREGROUND"]

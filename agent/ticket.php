@@ -1189,6 +1189,7 @@ if (isset($_GET['ticket_id'])) {
                         }
                     }
 
+                    $reply_sms_line .= forkWaReplyStateHtml(intval($ticket_reply_id)); // Fork: WhatsApp
                     ?>
 
                     <!-- Begin ticket reply card -->
