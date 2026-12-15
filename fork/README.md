@@ -76,3 +76,13 @@ Trying it on the dev environment, with a stand-in for Tactical's API:
 docker compose exec -T -d app php -S 0.0.0.0:9000 fork/tests/fixtures/tactical_mock.php
 docker compose exec -T app php fork/tests/fixtures/seed_rmm_demo.php   # prints the ticket ids
 ```
+
+## Alert rules
+
+Admin > Integrations > Alert Rules decides, per client and alert type, what a Tactical alert does:
+no ticket, or a ticket at a set priority, assigned to a tech, with other techs told (a notification
+and an email). The most specific rule wins: client + type, client + any, every client + type,
+every client + any. With no rules ITFlow's own behaviour is unchanged. Alerts still need turning
+on per provider under RMM Providers. Logic in `fork/functions/fork_alert_rules.php`, table from
+`fork/database/F0002_alert_rules.php`. The mock Tactical serves open alerts from
+`/tmp/tactical_mock_alerts.json` for trying it.

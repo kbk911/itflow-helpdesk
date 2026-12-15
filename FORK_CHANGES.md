@@ -13,7 +13,10 @@ the hook back.
 | `guest/kb.php` | `forkSourceLinkHtml()` after "Powered by ITFlow" | AGPL, public help center |
 | `login.php` | `forkSourceLinkHtml()` after "Powered by ITFlow" | AGPL, sign-in page |
 | `agent/ticket.php` | `forkTicketDevicePanelHtml()` under the primary asset and under each other asset in the ticket's Links card | Tactical status and the Actions menu for each linked PC |
+| `functions/rmm.php` | `forkAlertRuleIgnores()` at the top of `rmmAlertTicket()`; `forkAlertRulePriority()` on the priority line and `forkAlertRuleApplied()` before the return in `rmmAlertTicketOpen()` | Per-client alert rules: no ticket, priority, assignee, who is told |
+| `functions/settings.php` | `fork_alert_rules.php` entry after RMM Providers in the Integrations group | Admin menu entry for Alert Rules |
 
 Files we added outside `fork/` (not ITFlow's, so they never conflict): `docker-compose.yml`, `FORK_CHANGES.md`,
 `.github/workflows/fork-tests.yml`, `docs/superpowers/`, `agent/post/fork_rmm_actions.php` (loaded by
-`agent/post.php`'s glob), `agent/modals/fork/rmm_action.php`.
+`agent/post.php`'s glob), `agent/modals/fork/rmm_action.php`, `admin/fork_alert_rules.php`, `admin/modals/fork/alert_rule.php`,
+`admin/post/fork_alert_rules.php` (loaded by `admin/post.php`'s glob).
