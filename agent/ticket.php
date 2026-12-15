@@ -1960,6 +1960,7 @@ if (isset($_GET['ticket_id'])) {
                                             </a>
                                         <?php } ?>
                                     </div>
+                                    <?= forkTicketDevicePanelHtml($ticket_id, $asset_id, $can_link) /* Fork: Tactical device panel */ ?>
                                 <?php } ?>
                                 <?php while ($additional_asset_row = mysqli_fetch_assoc($sql_additional_assets)) {
                                     $additional_asset_id = intval($additional_asset_row['asset_id']);
@@ -1976,6 +1977,7 @@ if (isset($_GET['ticket_id'])) {
                                             </a>
                                         <?php } ?>
                                     </div>
+                                    <?= forkTicketDevicePanelHtml($ticket_id, $additional_asset_id, $can_link) /* Fork: Tactical device panel */ ?>
                                 <?php } ?>
                             <?php } ?>
 

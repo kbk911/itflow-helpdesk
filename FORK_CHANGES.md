@@ -12,6 +12,7 @@ the hook back.
 | `client/includes/footer.php` | `forkSourceLinkHtml()` after "Powered by ITFlow" | AGPL, client portal |
 | `guest/kb.php` | `forkSourceLinkHtml()` after "Powered by ITFlow" | AGPL, public help center |
 | `login.php` | `forkSourceLinkHtml()` after "Powered by ITFlow" | AGPL, sign-in page |
+| `agent/ticket.php` | `forkTicketDevicePanelHtml()` under the primary asset and under each other asset in the ticket's Links card | Tactical status and the Actions menu for each linked PC |
 
 Files we added at the top level (not ITFlow's): `docker-compose.yml`, `FORK_CHANGES.md`,
 `.github/workflows/fork-tests.yml`, `docs/superpowers/`.
