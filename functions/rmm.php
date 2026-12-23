@@ -992,6 +992,7 @@ function rmmDeviceSave(array $provider, array $rmm_client, int $client_id, array
         mysqli_query($mysqli, "UPDATE rmm_devices SET rmm_device_asset_id = $asset_id, rmm_device_client_id = $client_id, rmm_device_rmm_client_id = $rmm_client_row_id,
             $sql_facts, rmm_device_synced = '$synced_sql', rmm_device_synced_at = NOW(), rmm_device_removed_at = NULL WHERE rmm_device_id = " . intval($row['rmm_device_id']));
     }
+    forkSigninRecord($provider_id, $remote_id, intval($asset_id), $client_id, $device); // Fork: sign-in times
     $counts['devices']++;
     return $remote_id;
 }

@@ -23,7 +23,7 @@ function forkTicketDevicePanelHtml(int $ticket_id, int $asset_id, bool $can_act)
     $html = '';
     foreach ($devices as $device) {
         $device_id = intval($device['rmm_device_id']);
-        $urls = rmmDeviceUrls($device);
+        $urls = forkRemoteUrls($device, rmmDeviceUrls($device), $ticket_id);
         $user = trim((string) $device['rmm_device_logged_user']);
 
         $html .= '<div class="ms-4 mt-1 mb-2 small" data-fork-rmm-device="' . $device_id . '">';

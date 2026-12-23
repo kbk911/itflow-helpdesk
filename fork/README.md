@@ -109,3 +109,26 @@ its format: `{YYYY}-{MM}-` makes 2026-12-1041, then 2027-01-1042 from midnight o
 timezone. The number carries on counting, and tickets keep the prefix they were given, so replies by
 email still find them. There is no cron job for it: `forkTicketPrefixRefresh()` runs whenever ITFlow's
 functions load and writes the new month's prefix to `config_ticket_prefix`, noted in the audit log.
+
+## Assets, sign-in times and patches
+
+**Assets** in the main menu lists every client's assets, or groups them by company or by Tactical
+client and site. A PC's menu opens a remote session or remote background in Tactical in a new tab; the
+tech's own Tactical sign-in decides what they may do there. Each one opened is kept (who, when, which PC,
+which ticket). Tactical doesn't say when a session ends, so there is no length.
+
+Reports > Asset Time has three tabs, each for one asset, one client or all, with CSV and PDF:
+- **PC Sign-ins**: who was signed in and for how long. It is noted at each RMM sync, so it is right to
+  about 15 minutes, starts when this is installed, and counts a locked PC as signed in. Kept 400 days.
+  It is a record of people's working hours: `define('FORK_SIGNINS_OFF', true);` in `config.php` stops it.
+- **Ticket Time**: time worked on the tickets linked to each asset. A ticket with two assets shows
+  under both and counts once in the total.
+- **Remote Sessions**: the sessions opened from here.
+
+**Patches and schedule** on a Windows PC reads Tactical live: patches to approve, approved and waiting,
+ignored and installed, with the PC's install schedule and automatic approval. Techs with Support edit
+access can approve, ignore, scan and install. The schedule itself is changed in Tactical. A severity its
+policy approves automatically is approved again even after being ignored by hand. The API key's Tactical
+role needs **Manage Windows Updates**, for reading too.
+
+Tables come from `fork/database/F0005_asset_signins.php`: run `php fork/scripts/migrate.php` once.
