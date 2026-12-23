@@ -91,7 +91,7 @@ if (isset($_POST['edit_ticket_settings'])) {
         settingsRefuse('ticket', $errors);
     }
 
-    settingsSave('ticket', $before, $after);
+    settingsSave('ticket', $before, $after, 'settings', forkTicketNumberingSave($_POST)); // Fork: monthly ticket prefix
 
     // Switched on, the open project tickets lose their SLA; off, they get it back counted from now
     if (isset($after['config_project_tickets_apart']) && $after['config_project_tickets_apart'] !== (string) intval($before['config_project_tickets_apart'])) {

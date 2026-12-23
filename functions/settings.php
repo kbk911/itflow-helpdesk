@@ -1395,10 +1395,13 @@ function settingsNumberingCheck($kind, array $post, array $saved = []) {
     $number_text = trim((string) ($post[$numbering['number']] ?? ''));
     $number = ctype_digit($number_text) ? intval($number_text) : -1;
     $errors = [];
+    if ($kind === 'ticket') {
+        [$prefix, $errors] = forkTicketPrefixCheck($prefix, $post); // Fork: monthly ticket prefix
+    }
     if ($prefix === '') {
         $errors[$numbering['prefix']] = 'Every ' . $numbering['what'] . ' number starts with one - TCK-, INV- or the like.';
-    } elseif ($kind === 'ticket' && !preg_match('/^[A-Za-z-]+$/', $prefix)) {
-        $errors[$numbering['prefix']] = 'Only letters and hyphens - replies by email find their ticket by it.';
+    } elseif ($kind === 'ticket' && !preg_match('/^' . FORK_TICKET_PREFIX_PATTERN . '$/D', $prefix)) { // Fork: digits too, but not last
+        $errors[$numbering['prefix']] = 'Only letters, digits and hyphens, with a letter or hyphen last - replies by email find their ticket by it.';
     } elseif (preg_match('/\s/', $prefix)) {
         $errors[$numbering['prefix']] = 'No spaces in it.';
     }
@@ -1500,7 +1503,8 @@ function settingsNumberingFields($kind, $prefix, $number) {
     ob_start(); ?>
     <div class="row g-3">
         <div class="col-sm-5"><?= settingsInput($numbering['prefix'], $prefix, ['icon' => 'fa-barcode', 'required' => true, 'maxlength' => 200, 'label' => 'Prefix',
-            'pattern' => $kind === 'ticket' ? '[A-Za-z\\-]+' : '[^\s]+', 'title' => $kind === 'ticket' ? 'Only letters and hyphens' : 'No spaces']) ?></div>
+            'pattern' => $kind === 'ticket' ? FORK_TICKET_PREFIX_PATTERN : '[^\s]+', 'title' => $kind === 'ticket' ? 'Only letters, digits and hyphens, with a letter or hyphen last' : 'No spaces', // Fork: digits too, but not last
+            'readonly' => $kind === 'ticket' && !empty(forkTicketNumbering()['monthly'])]) ?></div>
         <div class="col-sm-7"><?= settingsInput($numbering['number'], $number, ['icon' => 'fa-hashtag', 'type' => 'number', 'required' => true, 'min' => 1, 'label' => 'Next number']) ?></div>
     </div>
     <div class="itflow-settings-sample itflow-settings-next mt-3" data-settings-next="<?= $numbering['prefix'] ?>,<?= $numbering['number'] ?>"
