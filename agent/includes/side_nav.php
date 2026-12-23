@@ -151,6 +151,7 @@
                             </a>
                         </li>
                     <?php } ?>
+                    <?= forkAssetsNavHtml() // Fork: Assets in the main menu ?>
                     <?php // The ITFlow installs this one manages (functions/managed.php) - once config.php turns it on
                     if (managerEnabled()) {
                         [, $nav_managed_offline] = managedNavCounts(); ?>

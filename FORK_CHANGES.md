@@ -25,10 +25,18 @@ the hook back.
 | `guest/guest_view_ticket.php` | `ticketReference($ticket)` in the reply-by-email subject | ITFlow used today's prefix, so a reply on an older ticket would not find it |
 | `client/post.php` | `ticketReference()` in the bad feedback notification | The same: the prefix the ticket was given |
 | `includes/inc_set_timezone.php` | `forkTicketPrefixRefresh()` at the end | The API loads functions.php before it connects to the database, too early for the refresh in `fork/bootstrap.php` |
+| `agent/includes/side_nav.php` | `forkAssetsNavHtml()` under Support | The Assets entry in the main menu, with a count |
+| `agent/assets.php` | `forkAssetMenuHtml()` at the top of each row's menu | Remote session, remote background and patches from a client's own asset list |
+| `agent/asset.php` | `forkRemoteUrls()` after `$rmm_urls` | Remote links on an asset's page go through our log of who opened what |
+| `functions/rmm.php` | `forkSigninRecord()` near the end of `rmmDeviceSave()` | Keeps who was signed in at each sync, for the sign-in report |
+| `functions/rmm_tactical.php` | `'signed_in' => empty($agent['italic'])` on the device | Tactical keeps showing the last user; this says whether they are there now |
+| `functions/reports.php` | `+ forkAssetReports()` on the clients group; `asset_id` in the filters `reportTabsHtml()` keeps | The Asset Time report and its three tabs |
 
 Files we added outside `fork/` (not ITFlow's, so they never conflict): `docker-compose.yml`, `FORK_CHANGES.md`,
 `.github/workflows/fork-tests.yml`, `docs/superpowers/`, `agent/post/fork_rmm_actions.php` (loaded by
 `agent/post.php`'s glob), `agent/modals/fork/rmm_action.php`, `admin/fork_alert_rules.php`, `admin/modals/fork/alert_rule.php`,
 `admin/post/fork_alert_rules.php` (loaded by `admin/post.php`'s glob), `api/whatsapp/meta.php`, `cron/fork_whatsapp.php`,
 `admin/fork_whatsapp.php`, `admin/modals/fork/whatsapp_client.php`, `admin/post/fork_whatsapp.php`, `agent/fork_whatsapp.php`,
-`agent/modals/fork/whatsapp_link.php`, `agent/post/fork_whatsapp.php`, `js/fork_ticket_numbering.js`.
+`agent/modals/fork/whatsapp_link.php`, `agent/post/fork_whatsapp.php`, `js/fork_ticket_numbering.js`, `agent/fork_assets.php`,
+`agent/fork_patches.php`, `agent/post/fork_assets.php`, `agent/post/fork_patches.php`, `agent/reports/fork_asset_signins.php`,
+`agent/reports/fork_asset_time.php`, `agent/reports/fork_asset_remote.php`.

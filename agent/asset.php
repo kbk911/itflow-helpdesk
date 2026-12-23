@@ -125,6 +125,7 @@ if (mysqli_num_rows($sql) == 0) {
     $rmm_devices = rmmDevicesForAsset($asset_id);
     $rmm_device = $rmm_devices[0] ?? null;
     $rmm_urls = $rmm_device && $rmm_device['rmm_device_removed_at'] === null ? rmmDeviceUrls($rmm_device) : [];
+    $rmm_urls = forkRemoteUrls($rmm_device, $rmm_urls); // Fork: remote sessions are logged
     $rmm_links = $rmm_device ? (rmmKind($rmm_device)['links'] ?? []) : [];
     $rmm_first = $rmm_urls ? (isset($rmm_urls['control']) ? 'control' : (string) array_key_first($rmm_urls)) : '';
     $rmm_icons = ['open' => 'fa-external-link-alt', 'control' => 'fa-desktop', 'background' => 'fa-terminal'];

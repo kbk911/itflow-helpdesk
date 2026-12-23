@@ -202,7 +202,7 @@ function reportCatalog() {
                     'in' => 'template_usage', 'tab' => 'Vendors', 'title' => 'Vendor Templates', 'icon' => 'fa-building', 'module' => 'module_client', 'feature' => [],
                     'description' => 'How many clients have a vendor from each template, how many of the clients that should have one do, which are out of step with their template, and the licenses, assets, cases and spend on their vendors - by template and by client.',
                 ],
-            ],
+            ] + forkAssetReports(), // Fork: asset time
         ],
         'activity' => [
             'label' => 'Activity',
@@ -289,7 +289,7 @@ function reportTabsHtml($key) {
     if (count($tabs) < 2) {
         return '';
     }
-    $keep = array_intersect_key($_GET, array_flip(['period', 'from', 'to', 'year', 'client_id', 'agent']));
+    $keep = array_intersect_key($_GET, array_flip(['period', 'from', 'to', 'year', 'client_id', 'agent', 'asset_id'])); // Fork: asset_id
     $items = [];
     foreach ($tabs as $tab_key => $tab) {
         $items[] = ['url' => $tab_key . '.php' . ($keep ? '?' . http_build_query($keep) : ''), 'icon' => $tab['icon'], 'label' => $tab['tab'] ?? $tab['title'], 'active' => $tab_key === $key];

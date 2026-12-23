@@ -131,6 +131,7 @@ function rmmTacticalDevice(array $agent): array
         'last_seen_at' => rmmTime($agent['last_seen'] ?? null),
         'boot_at' => rmmTime($agent['boot_time'] ?? null),
         'logged_user' => $user === '-' || $user === 'None' ? '' : $user,
+        'signed_in' => empty($agent['italic']), // Fork: Tactical's italic is "nobody now, this was the last"
         'public_ip' => $agent['public_ip'] ?? '',
         'local_ips' => rmmIsPlaceholder($local_ips) ? '' : $local_ips,
         'needs_reboot' => !empty($agent['needs_reboot']),

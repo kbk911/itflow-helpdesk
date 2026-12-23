@@ -49,6 +49,38 @@ if (preg_match('#^/(agents|winupdate)/([^/]+)/(runscript|reboot|scan|install)/$#
     }
 }
 
+// Patches, kept in /tmp/tactical_mock_patches.json so approving one lasts
+$patches_file = '/tmp/tactical_mock_patches.json';
+$patches = json_decode((string) @file_get_contents($patches_file), true) ?: [
+    ['id' => 501, 'kb' => 'KB5048667', 'title' => '2026-12 Cumulative Update for Windows 11 24H2 (KB5048667)', 'severity' => 'Critical', 'installed' => false, 'action' => 'nothing', 'result' => 'n/a', 'date_installed' => null],
+    ['id' => 502, 'kb' => 'KB5045935', 'title' => 'Cumulative Update for .NET Framework 3.5 and 4.8.1 (KB5045935)', 'severity' => 'Important', 'installed' => false, 'action' => 'inherit', 'result' => 'n/a', 'date_installed' => null],
+    ['id' => 503, 'kb' => 'KB890830', 'title' => 'Windows Malicious Software Removal Tool (KB890830) <b>', 'severity' => '', 'installed' => false, 'action' => 'approve', 'result' => 'n/a', 'date_installed' => null],
+    ['id' => 504, 'kb' => 'KB5046617', 'title' => '2026-11 Cumulative Update for Windows 11 24H2 (KB5046617)', 'severity' => 'Critical', 'installed' => true, 'action' => 'approve', 'result' => 'success', 'date_installed' => '11 18 2026 03:12'],
+];
+if ($method === 'GET' && preg_match('#^/winupdate/([^/]+)/$#', $path)) {
+    $answer(200, $patches);
+}
+if ($method === 'PUT' && preg_match('#^/winupdate/(\d+)/$#', $path, $m)) {
+    foreach ($patches as &$patch) {
+        if ($patch['id'] === intval($m[1])) {
+            $patch['action'] = json_decode($body, true)['action'];
+            file_put_contents($patches_file, json_encode($patches));
+            $answer(200, "Windows update {$patch['kb']} was changed to {$patch['action']}");
+        }
+    }
+}
+if ($method === 'GET' && $path === '/clients/') {
+    $answer(200, []);
+}
+// Its agents - whatever list /tmp/tactical_mock_agents.json holds
+if ($method === 'GET' && $path === '/agents/') {
+    $answer(200, json_decode((string) @file_get_contents('/tmp/tactical_mock_agents.json'), true) ?: []);
+}
+if ($method === 'GET' && preg_match('#^/agents/([^/]+)/$#', $path, $m)) {
+    $answer(200, ['agent_id' => $m[1], 'timezone' => 'Africa/Johannesburg', 'patches_last_installed' => '2026-12-16T01:00:04Z', 'effective_patch_policy' => ['critical' => 'manual', 'important' => 'approve',
+        'moderate' => 'manual', 'low' => 'ignore', 'other' => 'manual', 'run_time_hour' => 3, 'run_time_frequency' => 'daily', 'run_time_days' => [2, 5], 'run_time_day' => 1, 'reboot_after_install' => 'required']]);
+}
+
 $alerts = json_decode((string) @file_get_contents('/tmp/tactical_mock_alerts.json'), true) ?: [];
 if ($method === 'PATCH' && $path === '/alerts/') {
     $answer(200, array_values(array_filter($alerts, function ($alert) {
