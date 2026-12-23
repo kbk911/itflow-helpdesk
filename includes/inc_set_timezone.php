@@ -27,3 +27,8 @@ if (session_status() === PHP_SESSION_ACTIVE) {
 
 // Set MySQL session time zone
 mysqli_query($mysqli, "SET time_zone = '$session_utc_offset'");
+
+// Fork: a new month's ticket prefix, where functions.php was loaded before the connection opened, as the API does
+if (function_exists('forkTicketPrefixRefresh')) {
+    forkTicketPrefixRefresh();
+}

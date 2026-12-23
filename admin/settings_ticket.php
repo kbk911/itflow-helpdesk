@@ -31,6 +31,7 @@ echo settingsPageStart('ticket');
 
             <?= settingsSectionStart('numbering', 'Numbering', 'Each ticket gets the next number, after its prefix. A reply by email finds its ticket by it.') ?>
                 <?= settingsNumberingFields('ticket', $config_ticket_prefix, $config_ticket_next_number) ?>
+                <?= forkTicketNumberingFieldsHtml() // Fork: monthly ticket prefix ?>
             <?= settingsSectionEnd() ?>
 
             <?= settingsSectionStart('email', 'Email to ticket', 'An email to your support mailbox becomes a ticket, and a reply to one goes on it - read from the mailbox in <a href="settings_mail.php?tab=receiving">Mail &gt; Receiving</a> each time the Ticket Email Parser job in <a href="cron.php">Maintenance &gt; Cron</a> runs.') ?>

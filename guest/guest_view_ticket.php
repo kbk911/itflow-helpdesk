@@ -102,7 +102,7 @@ $page_title = escapeHtml("Ticket $number");
 // Replying: by email when the ticket mailbox is read (Admin > Mail), with the number in the subject so it lands on
 // this ticket - and in the portal, for a ticket that belongs to a client, when the portal is on
 $reply_mailto = $config_ticket_email_parse === 1 && filter_var($support_email, FILTER_VALIDATE_EMAIL)
-    ? "mailto:$support_email?subject=" . rawurlencode("Re: [$config_ticket_prefix" . intval($ticket['ticket_number']) . '] - ' . $ticket['ticket_subject'])
+    ? "mailto:$support_email?subject=" . rawurlencode('Re: [' . ticketReference($ticket) . '] - ' . $ticket['ticket_subject'])
     : '';
 $portal_url = $config_client_portal_enable === 1 && $client_id ? "/client/ticket.php?id=$ticket_id" : '';
 

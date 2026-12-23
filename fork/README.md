@@ -101,3 +101,11 @@ ticket goes back on WhatsApp: as words within 24 hours of their last message, el
 
 Trying it locally: `docker compose exec -T -d app php -S 0.0.0.0:9001 fork/tests/fixtures/meta_mock.php`,
 then set the Graph API address (under More) to `http://127.0.0.1:9001/v23.0` and the token to `test-token`.
+
+## Monthly ticket prefix
+
+Admin > Settings > Tickets > Numbering has "Change the prefix every month" (off until turned on) and
+its format: `{YYYY}-{MM}-` makes 2026-12-1041, then 2027-01-1042 from midnight on the 1st in ITFlow's
+timezone. The number carries on counting, and tickets keep the prefix they were given, so replies by
+email still find them. There is no cron job for it: `forkTicketPrefixRefresh()` runs whenever ITFlow's
+functions load and writes the new month's prefix to `config_ticket_prefix`, noted in the audit log.
